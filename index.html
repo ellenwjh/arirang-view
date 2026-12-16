@@ -97,7 +97,7 @@ function lg(s){return state.filter?s.log.filter(function(c){return c===state.fil
 function tally(log){var m={};log.forEach(function(c){var k=c||"未註明";m[k]=(m[k]||0)+1;});return m;}
 
 function render(){
-  var cs=concerts().map(function(c){var i=c.lastIndexOf(" "),m=c.slice(i+1).match(/^(\d+)\/(\d+)\/(\d+)$/),city=i<0?"":c.slice(0,i);return {c:c,d:m?(+m[1])*10000+(+m[2])*100+(+m[3]):99999999,lab:m?(m[0]+(city?" "+city:"")):c};}).sort(function(a,b){return a.d-b.d;});
+  var cs=concerts().map(function(c){var i=c.lastIndexOf(" "),m=c.slice(i+1).match(/^(\d+)\/(\d+)\/(\d+)$/),city=i<0?"":c.slice(0,i);return {c:c,d:m?(+m[1])*10000+(+m[2])*100+(+m[3]):99999999,lab:m?(m[0]+(city?" "+city:"")):c};}).sort(function(a,b){return b.d-a.d;});
   if(state.filter&&concerts().indexOf(state.filter)<0)state.filter="";
   document.getElementById("filterChips").innerHTML='<option value="">全部場次</option>'+cs.map(function(o){return '<option value="'+esc(o.c).replace(/"/g,"&quot;")+'"'+(o.c===state.filter?' selected':'')+'>'+esc(o.lab)+'</option>';}).join("");
   var songs=state.songs.filter(function(s){return !state.filter||lg(s).length>0;});
